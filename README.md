@@ -57,8 +57,8 @@ brew install lihaoyun6/tap/airbattery
 [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) @libimobiledevice  
 > AirBattery uses executable files and runtime libraries compiled from libimobiledevice based on version `73b6fd1`. Feel free to compile and replace them if in doubt.
 
-[comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) @nikias  
-> AirBattery uses executable files compiled based on this source code. Feel free to compile and replace them if in doubt.  
+watchbattery (this modified build)  
+> The paired Apple Watch is read by `watchbattery` (`scripts/helpers/watchbattery.c`), which replaces upstream's prebuilt `comptest`. All bundled helper binaries are built from source with `scripts/build-helpers.sh`.  
 
 [MultipeerKit](https://github.com/insidegui/MultipeerKit) @insidegui  
 > AirBattery uses MultipeerKit for symmetric multi-end communication within the LAN  

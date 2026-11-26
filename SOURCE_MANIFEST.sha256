@@ -1,0 +1,315 @@
+# AirBattery 1.6.3-local.2 source manifest
+# upstream base commit: 134e02f2861f933b862b2b6a9562a7f55e505e97 (https://github.com/lihaoyun6/AirBattery), plus uncommitted local modifications
+# sha256  path
+31d56fbc63be1c3d7ff51a82a5d5d39e275cd5e4e1683ada975b274a2b478c1f  ./.gitignore
+1f71ca45bec73294e267d6b3db555a31cf151bff86c2e7d3741edc740c93a339  ./AirBattery.xcodeproj/project.pbxproj
+7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f  ./AirBattery.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542  ./AirBattery.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+820c0a32dcefeb49c984fc20cf9370815d8953a52496c16628a795e45d8de03b  ./AirBattery.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+2a0fc31ff6a1d7ff24a4c55fef1c415634f8c796c6f5db43f52623ee063a5787  ./AirBattery.xcodeproj/xcshareddata/xcschemes/AirBattery.xcscheme
+97704a8960b4facceef54397a08fb5d0a456247c3627359215aa2a27df22656c  ./AirBattery/AirBattery.entitlements
+9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c  ./AirBattery/Assets.xcassets/AccentColor.colorset/Contents.json
+fd62c72482a200be31beefeacd22582182828322e523947c8d778ac34d4f1c1b  ./AirBattery/Assets.xcassets/AppIcon.appiconset/Contents.json
+2f48b73bc13aa7010a2eae99fe3a4efbff482a089a7967af7e3c6fe6e6d55bf6  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_128x128.png
+855403bba1016aa80cba9fb15a72dfac6f86c22f4b5275b9732b965c02d9a281  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png
+59feb1ac5ad4829b7b3444df6850e03578f40db26aced287349d7be6d09dedae  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_16x16.png
+53eae74ff16f1abc616c70ef04b3c97750b9b514aa69d2d472d94ec1b2fac761  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png
+0f5b17f30508efc3eda6bc1c631244ebe8db4401bc439c028db8333fbf0a1a10  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_256x256.png
+eb9233e4c94b775508f1b438d5c3bce2887301b53893cff0652d5026b9b6dd10  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png
+c1275b2e8b8630ceb32a73bb59599c77c60c9cd3269abee268199bf913d864a1  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_32x32.png
+c7928eea05ae9a45ca646f5724b8c1b8b3d8388dad09c98f61a2037c2c55e32a  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png
+e2f4cb9c5c07755075aa36ec1a98934c5dd0d2d579fd3134e40afedc9c554b93  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_512x512.png
+847ecc8944068e3b979b7e80d13f79cf5bd1fc76e992ac4099ea21e905af3ebb  ./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBattery/Assets.xcassets/Battery Icon/Contents.json
+f26ca47a0ae6d478b79be8b4d9b158a82567da3689d3d57d8f6bc7c3c4c7dd08  ./AirBattery/Assets.xcassets/Battery Icon/batt_bolt.imageset/Contents.json
+b3c1acec2b7e01348af11aa4c87770ec0cb58874ed6fd308086f5f4f59cc8669  ./AirBattery/Assets.xcassets/Battery Icon/batt_bolt.imageset/bolt_55A54008AD1BA589AA210D2629C1DF41_0.png
+31252b65684ed4d17de7f6806d09f92d4a0e6c2c8a5ef42753ed9aad017e24e2  ./AirBattery/Assets.xcassets/Battery Icon/batt_bolt_mask.imageset/Contents.json
+f076dc00b73a8b707b25fa23fa57189cb81f87d7f018ee21cc380dfe9da267ef  ./AirBattery/Assets.xcassets/Battery Icon/batt_bolt_mask.imageset/bolt mask_55A54008AD1BA589AA210D2629C1DF41_0.png
+b35f26ec7bb1958c48e0ccf245c00d8e5751d17d830e4a41f587fb21f1b90a77  ./AirBattery/Assets.xcassets/Battery Icon/batt_outline.imageset/Contents.json
+27e0dce84f0b9c12a5d02dc05b8d771c98c801dba08037eddf5c1ea566ce7d88  ./AirBattery/Assets.xcassets/Battery Icon/batt_outline.imageset/batt_outline.png
+1e25649ff5642460edace289fdb6e8883177ae852d9674de8fb4622dd2d4889c  ./AirBattery/Assets.xcassets/Battery Icon/batt_outline_bold.imageset/Contents.json
+0286f0b517e4763244176ebf233ddd10225bed688ce12e4aa5e237580458746e  ./AirBattery/Assets.xcassets/Battery Icon/batt_outline_bold.imageset/batt_outline_bold.png
+60840e22b876b93be68cfb44067227fe1abd98d9b3445a445a35ab9bd0313333  ./AirBattery/Assets.xcassets/Battery Icon/batt_plug.imageset/Contents.json
+4cc4210c4dcfc36e43f2a3d5ec30bea4359305b77bd80510e25305f3be850ecc  ./AirBattery/Assets.xcassets/Battery Icon/batt_plug.imageset/plug_55A54008AD1BA589AA210D2629C1DF41_0.png
+6a9c8c7e22583257704c0cdc0fb3eac34c03d9343b3c87fc6d0cdfe9d4fb1ea6  ./AirBattery/Assets.xcassets/Battery Icon/batt_plug_mask.imageset/Contents.json
+9820c0a597d5c24b7aae2791f8a7f574ca5216bac06ef2e5d176612f854ab580  ./AirBattery/Assets.xcassets/Battery Icon/batt_plug_mask.imageset/plug mask_55A54008AD1BA589AA210D2629C1DF41_0.png
+017911123b2bce09e2f67b4dbc814e42ce390514ea333afcd5150afe88878136  ./AirBattery/Assets.xcassets/Battery Icon/battery.100percent.imageset/Contents.json
+42403b675da128dc42f8c2552efebe148154a5de0fe6eb4a26cbcdf67690ad5d  ./AirBattery/Assets.xcassets/Battery Icon/battery.100percent.imageset/battery.100percent.black.svg
+2234997129435cf98a83d43566ad481016d8de1f2d9c82f2b15863825ac6fab7  ./AirBattery/Assets.xcassets/Battery Icon/bolt.fill.imageset/Contents.json
+c6e352c9be715992cfe6a0b5f33c9e10ce59f01b35e30cd0f5c0c0d12612cd0b  ./AirBattery/Assets.xcassets/Battery Icon/bolt.fill.imageset/bolt.fill.svg
+3fee1fb47794b553be9b6bf93206ef2651ecf0c2d4f3c618e8233d20ba20dcdb  ./AirBattery/Assets.xcassets/Battery Icon/powerplug.portrait.fill.imageset/Contents.json
+f563f5c506b6ccd94501762392e49d1aa9a48fbf44d95eb81f20947e61de996f  ./AirBattery/Assets.xcassets/Battery Icon/powerplug.portrait.fill.imageset/powerplug.portrait.fill.svg
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBattery/Assets.xcassets/Colors/Contents.json
+dd24a7e6e1020b6b660cbc932038929f72e5415c9da3eec5222a8a295550617a  ./AirBattery/Assets.xcassets/Colors/WidgetBackground.colorset/Contents.json
+b885199b1ea09d0433778f67228cfbf91fec14d01bd00d955148a6320ff3fa0d  ./AirBattery/Assets.xcassets/Colors/black_white.colorset/Contents.json
+1b38e9e9e4ebacecdcce07794a9ee5fa85a09c18e706bf4d71f2020e33f07e0f  ./AirBattery/Assets.xcassets/Colors/blue1.colorset/Contents.json
+a910c0cdc542f80ecfc0abc01798911df43feed6880a1fc98beaadb4cc66a9bc  ./AirBattery/Assets.xcassets/Colors/blue2.colorset/Contents.json
+bbef0a3b58b653f104ef104a4493dae76f065a5c760b47878523af232b430088  ./AirBattery/Assets.xcassets/Colors/dark_my_green.colorset/Contents.json
+e22182b0d619245105e0856bbc8fd6566d9ac894390052cbbd37ca8f1ad47f01  ./AirBattery/Assets.xcassets/Colors/dark_my_red.colorset/Contents.json
+a8016044cf3c73759024ba94050b748d1c8b8fe76edf92461be29b46c9965ddd  ./AirBattery/Assets.xcassets/Colors/dark_my_yellow.colorset/Contents.json
+a3277650bade58e206cade45ae771aea165be942acfa7c12f780eb6bd59fa7aa  ./AirBattery/Assets.xcassets/Colors/my_blue.colorset/Contents.json
+6c40ac004b3445b9b9e3d837b3c3c77903abece12efa3dabc940221056d9d0e5  ./AirBattery/Assets.xcassets/Colors/my_green.colorset/Contents.json
+97da980d24513226f242c76b5c6d1f62dffc92998fb2fe9a4017b389c79b3067  ./AirBattery/Assets.xcassets/Colors/my_green2.colorset/Contents.json
+5c14cff2400a0a417831055e4e6fd926cb6931809b54ec45b1ea648e965f7ce8  ./AirBattery/Assets.xcassets/Colors/my_red.colorset/Contents.json
+b049cbb1fafa86a70ab7a37afed7b97b6f2e01cee4a9bbecf15bff7bca579511  ./AirBattery/Assets.xcassets/Colors/my_red2.colorset/Contents.json
+abbf5bbdd83565e184c591d6614dc7cd5223bb79d997459cc0770bdb772fc94c  ./AirBattery/Assets.xcassets/Colors/my_yellow.colorset/Contents.json
+91f5c900058e28b742e63bf641d7f91e6627b0ef5d590879f3923821486de135  ./AirBattery/Assets.xcassets/Colors/my_yellow2.colorset/Contents.json
+f3e2e7544057fd28f99239ab0ea93deef59dcebd8981715bc8ed1a5793d44a1b  ./AirBattery/Assets.xcassets/Contents.json
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBattery/Assets.xcassets/Device Icon/Contents.json
+10ed363ddf224129c1d618dcfb6cae93a8e6f64e7fe4d2106c48ae1cfa2a8c2a  ./AirBattery/Assets.xcassets/Device Icon/airpod.left.imageset/Contents.json
+ec2f1f60b1459d090fce6df730a220e079d26b940a5e7552a1189a58ea4d59e1  ./AirBattery/Assets.xcassets/Device Icon/airpod.left.imageset/airpod.left.svg
+d5affa9eb5551eff374795ff639df5b1a3ad34d49b866b9f5642e643bd3cf488  ./AirBattery/Assets.xcassets/Device Icon/airpod.right.imageset/Contents.json
+f437b42b05869e9d1f1d618be39395bd9eec1eb44813cc6be9da6be5454d69dc  ./AirBattery/Assets.xcassets/Device Icon/airpod.right.imageset/airpod.right.svg
+2979f1a036a86a6e7aae5f79804f02d59e8221cf66a414e98404eac6fbd08fa4  ./AirBattery/Assets.xcassets/Device Icon/airpod3.left.imageset/Contents.json
+0c614757d3d136cc7df6b73eea9698ae9f2a31f26f9d98e70be8515a0c78a0e8  ./AirBattery/Assets.xcassets/Device Icon/airpod3.left.imageset/airpod.gen3.left.svg
+47c65647669b926e04aacb0d0f803619956b16d7ee0a3ddd40d252b2ed6371a5  ./AirBattery/Assets.xcassets/Device Icon/airpod3.right.imageset/Contents.json
+a99d6b643c5ed51a1fb360cc052e2a6189a888b81f9a2419628242f1732bf705  ./AirBattery/Assets.xcassets/Device Icon/airpod3.right.imageset/airpod.gen3.right.svg
+ef631d586a0ab096c136647549cee645551a7abc1567a50c887f9efa1e86062b  ./AirBattery/Assets.xcassets/Device Icon/airpod4.left.imageset/Contents.json
+7532ee560839b0202d756dbdf818ccc3e4aa336f4b54ae0637bd1fafe0f96343  ./AirBattery/Assets.xcassets/Device Icon/airpod4.left.imageset/airpod.gen4.left.svg
+998c2193e9fe533b483324f42192304f42ba45816b805b7dc5c3e1c1c449c3e3  ./AirBattery/Assets.xcassets/Device Icon/airpod4.right.imageset/Contents.json
+14515f2366b4d7727cb8ffff8e95cf1d5ed79abe8b4ce0ac944b28f3259be026  ./AirBattery/Assets.xcassets/Device Icon/airpod4.right.imageset/airpod.gen4.right.svg
+2148f6f1101be2c5efa23cbb7dc190cb465938eb846568e24a9f5528d99f6e39  ./AirBattery/Assets.xcassets/Device Icon/airpodpro.left.imageset/Contents.json
+3907863bb1f9264a86cc04a58e9cb51041df27c291ea5dc2d95eab140123b96f  ./AirBattery/Assets.xcassets/Device Icon/airpodpro.left.imageset/airpodpro.left.svg
+d36f1c27acbc546196f9fb440f72114d9fcbd3b5dd36aacafd5242c7e725039e  ./AirBattery/Assets.xcassets/Device Icon/airpodpro.right.imageset/Contents.json
+46978880437b9bbb52f68e61b8caa31f3da388a6293f4283b1fd8aebd1540b46  ./AirBattery/Assets.xcassets/Device Icon/airpodpro.right.imageset/airpodpro.right.svg
+0ddea23a41f9c4215c59603c9aa6cab40ce0faec5539c838e7b6bfd77937cb03  ./AirBattery/Assets.xcassets/Device Icon/airpods.case.fill.imageset/Contents.json
+019ef561529b55c05ac62b895f289a6572b6d0889eb0c7740f26cb13f27bd21f  ./AirBattery/Assets.xcassets/Device Icon/airpods.case.fill.imageset/airpods.chargingcase.wireless.fill.svg
+48e88ecabbe4356e91368bddcfe1cff143c2f6daceec7009e2c4831540a743ca  ./AirBattery/Assets.xcassets/Device Icon/airpods.imageset/Contents.json
+be757894ac817caecacc5fbdf032404d1ec11626a9b3450ddbcd9933de93978c  ./AirBattery/Assets.xcassets/Device Icon/airpods.imageset/airpods.svg
+1235d432ca323585da44ae0a69cb37f8db3aa62af534a9d82ca8358ed9432859  ./AirBattery/Assets.xcassets/Device Icon/airpods1.case.fill.imageset/Contents.json
+056273a9d400581297d20a381e136e930f3c33dcaa62b8e263f1387ac08fe46b  ./AirBattery/Assets.xcassets/Device Icon/airpods1.case.fill.imageset/airpods.chargingcase.fill.svg
+99a995a4d25e2a45666b55b4a2b78b503959e950e6accc3a572cce3c74ec71a3  ./AirBattery/Assets.xcassets/Device Icon/airpods3.case.fill.imageset/Contents.json
+9c9e393c2cb0b92bb1386137f390aa1148fc9fb37e29b8c98ed30521e4375674  ./AirBattery/Assets.xcassets/Device Icon/airpods3.case.fill.imageset/airpods.gen3.chargingcase.wireless.fill.svg
+1af9fc39762d45ebfa00f57bf08e4b4cf3ed1b69800159491c5af4e169ecaa1e  ./AirBattery/Assets.xcassets/Device Icon/airpods3.imageset/Contents.json
+b0315c3b840731c44f76e4fdb75ac2af6d06062eb0b0d41b2e11042024b1e1b3  ./AirBattery/Assets.xcassets/Device Icon/airpods3.imageset/airpods.gen3.svg
+f2e8112d44bc0f0ce938cd70d597a4b2379efea1e1c1b258d6d66dac25fd204e  ./AirBattery/Assets.xcassets/Device Icon/airpods4.case.fill.imageset/Contents.json
+bfeb9a2df76f0faa10178fb69a44518cc5d35ca858601ef1c7bedd68af3b9029  ./AirBattery/Assets.xcassets/Device Icon/airpods4.case.fill.imageset/airpods.gen4.chargingcase.wireless.fill.svg
+3b4336cbdaabb22b5cc290bdcde7d475c1d62c482985edda2f254b9d83f0f404  ./AirBattery/Assets.xcassets/Device Icon/airpods4.imageset/Contents.json
+496ee74a46d109352a7778680ddc71d89247a1c648fb94d63aef474540cabd3f  ./AirBattery/Assets.xcassets/Device Icon/airpods4.imageset/airpods.gen4.svg
+5fc3291129d1a723bfab8a401a1af2cb297b9b1afc275993f1190b8f500542a2  ./AirBattery/Assets.xcassets/Device Icon/airpodsmax.imageset/Contents.json
+54c77d596a3110337084bb590b70f30f94c26e2132affa8ca7d890d39455f89a  ./AirBattery/Assets.xcassets/Device Icon/airpodsmax.imageset/airpodsmax.svg
+034b92ac2c2fab9dec7a4433bc51c5baa7e25c35ef68dc528a116c6705fda7ca  ./AirBattery/Assets.xcassets/Device Icon/airpodspro.case.fill.imageset/Contents.json
+7865f3724235b6b041ba01a3e33e4a5a8616e73bd7fd92a6714c81652ffa5b24  ./AirBattery/Assets.xcassets/Device Icon/airpodspro.case.fill.imageset/airpodspro.chargingcase.wireless.fill.svg
+4deba39a1627c550025b4290e84ead9dc351b8dac72d4094e8e80cddb4cade81  ./AirBattery/Assets.xcassets/Device Icon/airpodspro.imageset/Contents.json
+3a5cd3a5dd278cf5c2e66e3b057b018bf49945c09f2898b9d617e28f4c87e44c  ./AirBattery/Assets.xcassets/Device Icon/airpodspro.imageset/airpodspro.svg
+c9234a139c86218df69fdaadf967434ffa51171a788b54a020d4e3c45e20c6b3  ./AirBattery/Assets.xcassets/Device Icon/applepencil.gen1.imageset/Contents.json
+ad93c1ce2de6c153803f7558f868cef5976ed808472872c93dcceaa396a6a0a7  ./AirBattery/Assets.xcassets/Device Icon/applepencil.gen1.imageset/applepencil.gen1.svg
+38e385e48d441580f71cb99ab6c820648ea099ec36a3beae2c42d63534ca8b5b  ./AirBattery/Assets.xcassets/Device Icon/applepencil.gen2.imageset/Contents.json
+937859f5bf1204b459afbd7ebafb0547596afbd83276759cfad368597dec5071  ./AirBattery/Assets.xcassets/Device Icon/applepencil.gen2.imageset/applepencil.gen2.svg
+42f4e0d60298044043b8120782224bc65ffd41cd82aafa66722401696b5165d3  ./AirBattery/Assets.xcassets/Device Icon/applewatch.imageset/Contents.json
+0e2fb2d56bacea9b94ebec8add814d3db49ac19df0e57fa5fc3825d311d2846f  ./AirBattery/Assets.xcassets/Device Icon/applewatch.imageset/applewatch.svg
+c5946ca3ac0435940f479067ad9ef74ce572b45c2d99266f9dc5be71a3ae4976  ./AirBattery/Assets.xcassets/Device Icon/beats.earphones.imageset/Contents.json
+1d5d201f587d4f6d03db87d7ab89f6654f60da64e864705125c649eaec64947f  ./AirBattery/Assets.xcassets/Device Icon/beats.earphones.imageset/beats.earphones.svg
+2a663ea81e72c36fe18562f1e249a040bc4f45056ccdc3260fe2a9f7077eecd1  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.case.fill.imageset/Contents.json
+baf9d0f5135d1ad6fbd8f3bbf982fa1b67f80587bddf06fcde2a6c2253a89551  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.case.fill.imageset/beats.fitpro.chargingcase.fill.svg
+7487e0a4d89e440adcb0456c135fc4dd78e2ceff0f08b80d96f5b23aacec49cd  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.imageset/Contents.json
+b58d7e6e252ebe0142c2842a4453fec50fcde6e30dc7b3ec281e5939bbe170e9  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.imageset/beats.fitpro.svg
+d24099683103092afff2a2a87cf15dc19ea0d6b2d7719caacc86e6cee3454bf4  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.left.imageset/Contents.json
+ecdfa37f36343bd4a74b523663c6a1f383720213681102a93f68b97d12844c32  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.left.imageset/beats.fitpro.left.svg
+ce0df93a507ceeb1201fc7459c1f0f421daa9230366bbe39bd161cd5786e9a57  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.right.imageset/Contents.json
+3970d5dcc6678d09d4904aeb48b1e3b0f5f2d8df24a5b7494be8663f239d67f1  ./AirBattery/Assets.xcassets/Device Icon/beats.fitpro.right.imageset/beats.fitpro.right.svg
+8415b5a200db019d2217fe282f6852d97d864d13c6177825df18c1351fdf0952  ./AirBattery/Assets.xcassets/Device Icon/beats.headphones.imageset/Contents.json
+a4a8d01a7c3968cc579d943cbdc4b4f945e07873ce0efc204607400e1b9c90a9  ./AirBattery/Assets.xcassets/Device Icon/beats.headphones.imageset/beats.headphones.svg
+dcae2b5e56395e05621676a5b2343cd9e838f97a3a49645e38f1ceacbcc981f3  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats3.imageset/Contents.json
+728921d9a47f0914e2cbf398d9dc6f0230f2c7a5180c9d1e7a2add4caf628d6e  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats3.imageset/beats.powerbeats3.svg
+b4ba65fa9d5e28652df89737d4e0bdc2f560864471b8e439852e56587ac28b62  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats3.left.imageset/Contents.json
+d2d268e1e182c314e6ac305797d7b183f2b26649dddf1ecdb2fe35a2354a6290  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats3.left.imageset/beats.powerbeats3.left.svg
+8f4aef38a06e403da47b1c02ded3ecd4a28e885180f1a5316b6346bdf7476da5  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats3.right.imageset/Contents.json
+cf1b0680c94a44553858d2de88c437fe7a627b48e48fb6bba3e1a3d75fda5a80  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats3.right.imageset/beats.powerbeats3.right.svg
+86f45a659571628aaf049cc8fffc632817497caff2565c0521be37ebc9ce09ac  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats4.imageset/Contents.json
+f78bb22eae2ad2b067d95d057710db7fbd0dcb3147d033883b2dcaacea4e8701  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats4.imageset/beats.powerbeats.svg
+b738069cd78dfe876b781b7fef7a5253e1286212dad353e87bd807b19786b56a  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats4.left.imageset/Contents.json
+9a6247db66a80b4c36acdb83c79e2e64a985d2bfae0dbc6bd7b7ae21380d4bab  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats4.left.imageset/beats.powerbeats.left.svg
+59171a960d29fc04735b9e495b5f36cb3975e87edab891134052a7f3315f293f  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats4.right.imageset/Contents.json
+7f5c083786643ee6e579a3f279cc305af2bc77a4299b3bebb76de0ed83ea4752  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeats4.right.imageset/beats.powerbeats.right.svg
+5ecb81d72c57ab29bff9dec3de95465eb0d632f82f127e6a5203f0c50112d775  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.case.fill.imageset/Contents.json
+81fdcf6494bd7cb14535eab911193026c287d68871e25f258bc6d32b2fb609b6  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.case.fill.imageset/beats.powerbeatspro.chargingcase.fill.svg
+4fa99e11f83b873baab0590cf556befcd3489bfa4c4f12f3aa026ee08ff98b5d  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.imageset/Contents.json
+86b07654e8e57c146abe63f037e025da722ded13eea9fe7da53fba3d57fc55c9  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.imageset/beats.powerbeatspro.svg
+081db9663fecb8134e08233ec007982b4db538540485a1ea75157130d3f6b2a4  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.left.imageset/Contents.json
+7eb2834fceff2e15287aed07b51c72b7bf25af114fe5be6d17882eb472a60c46  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.left.imageset/beats.powerbeatspro.left.svg
+dba33bd7ab00739a45743b6c0777e6ba7b9d0d811e624422b11f9f8e22929a4d  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.right.imageset/Contents.json
+910316b91f807cec5c3cbc839e817f1d700ba8be4fbfe97e3011f3c5581578d2  ./AirBattery/Assets.xcassets/Device Icon/beats.powerbeatspro.right.imageset/beats.powerbeatspro.right.svg
+b0905d8e61f6032fc30d1b014965830655214538a601c5077566451e603d2ebc  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobud.left.imageset/Contents.json
+c4e18ebaee40fdd32f0ee43076684c8e64b37b30c57dab23068ffe1b4d9fb4cd  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobud.left.imageset/beats.studiobud.left.svg
+49e08fd967f0b000c5c97ce6fb477031d4e373ea733b4dc02eb08e1cbbd823ce  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobud.right.imageset/Contents.json
+7a761790cacfe18fbc43fc036c2ba7bf5221efd159c75993e6bc79195ee3d059  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobud.right.imageset/beats.studiobud.right.svg
+574aa9a2c45747eb812e5c781587b8e91b661e48c8c8fdbf0e7faa7d6fc03005  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobuds.case.fill.imageset/Contents.json
+ce5979a04e2bb480114971879ac419ce894311034c28fa2023f4f600582bdc0f  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobuds.case.fill.imageset/beats.studiobuds.chargingcase.fill.svg
+83121f60bb3cc92879e7d20c144780fbbb4be91e0c479eccf8ae443ae171f57d  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobuds.imageset/Contents.json
+3e5f5958ef1435f22b4f4adb914f8d29d0cf706d5c1e2830b072259cae6b9584  ./AirBattery/Assets.xcassets/Device Icon/beats.studiobuds.imageset/beats.studiobuds.svg
+bff18d5a1c525b150c7f9149eba14702b008a79a61de5abc2e0025424fe89aa5  ./AirBattery/Assets.xcassets/Device Icon/bluetooth.fill.symbolset/Contents.json
+d37183e4c1dbbaf92bda8447932a6c7d64158ffcae39e25c8cad0a17bf387567  ./AirBattery/Assets.xcassets/Device Icon/bluetooth.fill.symbolset/logo.bluetooth.capsule.portrait.fill.svg
+8a060c57f74c3bbaade3f8bacc9991cd4dfcfd572c8502081d2a86abf844b1e0  ./AirBattery/Assets.xcassets/Device Icon/computermouse.fill.imageset/Contents.json
+6c74b4bcdf7c483b76379f5473632107ab1caf0b25477619992aeaa5e3ad5b1b  ./AirBattery/Assets.xcassets/Device Icon/computermouse.fill.imageset/computermouse.fill.svg
+855b2dc9560fa4fd545bc13f0b7cb65db0345bd57cec38c59f6aa281b5ef556a  ./AirBattery/Assets.xcassets/Device Icon/desktopcomputer.imageset/Contents.json
+084eab59efcfa812c7fb96e42a32f90ebdfc007c995ce84bd435c619f1eb5cd4  ./AirBattery/Assets.xcassets/Device Icon/desktopcomputer.imageset/desktopcomputer.svg
+e20797cf12f6c80979b9d96a14f4eab90d4ca217f831789a0ab969c7824f4866  ./AirBattery/Assets.xcassets/Device Icon/display.imageset/Contents.json
+e1bce070f07967df786620f99bda5c3b85dac08adda8a3ddd18b185e233f556b  ./AirBattery/Assets.xcassets/Device Icon/display.imageset/display.svg
+f78b3c3d3a99588c221ea2b28aed1504276dfc74774e0790f5bfcf4f88b48c06  ./AirBattery/Assets.xcassets/Device Icon/gamecontroller.fill.imageset/Contents.json
+fbb0eb89f11136936835f88692a7e36ddd5f5b20e6a739fa090d9803b9bf21a1  ./AirBattery/Assets.xcassets/Device Icon/gamecontroller.fill.imageset/gamecontroller.fill.svg
+9039fae060b8aae383da4b5956c6ffce91bff44deac868284fa0eecc63a63021  ./AirBattery/Assets.xcassets/Device Icon/headphones.imageset/Contents.json
+5fb1c32d6fdefb8c84f01230486e0947ffe81cae7276667d0e6b17bedac0cc00  ./AirBattery/Assets.xcassets/Device Icon/headphones.imageset/headphones.svg
+617ba09a9c880b5bc56843d2daf3599da098aa237d34cbfb43e67c0802727fff  ./AirBattery/Assets.xcassets/Device Icon/hifispeaker.fill.imageset/Contents.json
+5a8b2eeeaceac89619b8339ad7d6b54a082ff49ca0293e462a0f7ca5e84495d5  ./AirBattery/Assets.xcassets/Device Icon/hifispeaker.fill.imageset/hifispeaker.fill.svg
+cc511e84dcda9368f14abb6ddec89698479a23b887b3238f43e313d35f975f12  ./AirBattery/Assets.xcassets/Device Icon/ipad.gen1.imageset/Contents.json
+289ef44f753a65d248405e2e47800249ba5ebc999b7ef94d4f39ebacc12123ac  ./AirBattery/Assets.xcassets/Device Icon/ipad.gen1.imageset/ipad.gen1.svg
+5e30613b57fd5ac790728d8b7dd6d77a248db4bb42fa68da3dec46ec8fa8cfb0  ./AirBattery/Assets.xcassets/Device Icon/ipad.imageset/Contents.json
+25167a330dffe1655c0043158cc7db0381108c1510d530553c62ea341803bdad  ./AirBattery/Assets.xcassets/Device Icon/ipad.imageset/ipad.svg
+a6749c65271304b41e12fba000fa0596e4a79f38efa552345a583943e4dabc00  ./AirBattery/Assets.xcassets/Device Icon/iphone.gen1.imageset/Contents.json
+f2686d569b06d61c462ec0e8e89c304bef79adf9be3f51cd7f488f8c749f26ff  ./AirBattery/Assets.xcassets/Device Icon/iphone.gen1.imageset/iphone.gen1.svg
+82e8e4b7a16bffe1390d33aa57d2f0f395d6001bf74b9cf5f5c20400d8dfd198  ./AirBattery/Assets.xcassets/Device Icon/iphone.gen2.imageset/Contents.json
+d7e4d2bd8f332d88bd89b6a870bdfade02ca13d526da0472c41a390d45682ea2  ./AirBattery/Assets.xcassets/Device Icon/iphone.gen2.imageset/iphone.gen2.svg
+f23823850d068d930121b2bcc0e8d844123f946c44100ba9a256d00f00ad58c2  ./AirBattery/Assets.xcassets/Device Icon/iphone.imageset/Contents.json
+db507ef29eb748d7bcb65b8d653d1d335ea842648bc39aea579f068472509da8  ./AirBattery/Assets.xcassets/Device Icon/iphone.imageset/iphone.svg
+422a2baee4c236665a6d9884cd291a74511655a56ac97558545905607ea2d287  ./AirBattery/Assets.xcassets/Device Icon/ipodtouch.imageset/Contents.json
+8166515c9ac9fa0e475ab4c0fa2129463021209a7de8c87e3c60ff66571cc813  ./AirBattery/Assets.xcassets/Device Icon/ipodtouch.imageset/ipodtouch.svg
+4b096e3087cc0a5d7880589fafd547f5042986dcc12ddc0991b2b790ffa18ce6  ./AirBattery/Assets.xcassets/Device Icon/keyboard.fill.imageset/Contents.json
+6cd23c6b2c79f13b0243ce094d1bf47418d9177c0bf683b1c5396aed8300c442  ./AirBattery/Assets.xcassets/Device Icon/keyboard.fill.imageset/keyboard.fill.svg
+bfce29c1f1f1268c4a29c1ca47cffa141881c770986dc66d0a29eeba439b6e24  ./AirBattery/Assets.xcassets/Device Icon/macbook.gen1.imageset/Contents.json
+dbca2b4f3e2f936c8c97a463bdd76538aded469ca2339e2b38c853db0489a340  ./AirBattery/Assets.xcassets/Device Icon/macbook.gen1.imageset/macbook.gen1.svg
+425c3de54ec2bd8f30db302ca8e37046cfcb6cb96ca90280c081ecf264c84d0e  ./AirBattery/Assets.xcassets/Device Icon/macbook.imageset/Contents.json
+f634cfa95dcf263bc68975c5c3d77933eeeed8b8a7b52b9be86d38a98baf20a7  ./AirBattery/Assets.xcassets/Device Icon/macbook.imageset/macbook.svg
+05ae099daca14b2b4c10f945810a2f475da726939b48b61bc5bd32f990409f20  ./AirBattery/Assets.xcassets/Device Icon/macmini.fill.imageset/Contents.json
+419945fcf4d5c512e8712f7a72cc3ef7186ff7c4c67b8f6778399be1e8eae340  ./AirBattery/Assets.xcassets/Device Icon/macmini.fill.imageset/macmini.fill.svg
+ee52996c14adf7a961f85c79dd8a1685a86298e1a5703006567a583d1b003de4  ./AirBattery/Assets.xcassets/Device Icon/macpro.gen1.fill.imageset/Contents.json
+897b07ceaac753012e7fb75fe84adb3b16a1fcd14cc6dda7efd7c772e8fe8146  ./AirBattery/Assets.xcassets/Device Icon/macpro.gen1.fill.imageset/macpro.gen1.fill.svg
+28412f1e682f1e63561b00a5ce6f40168baa711c73f9be56ad6e1ac7be6a9ffd  ./AirBattery/Assets.xcassets/Device Icon/macpro.gen2.fill.imageset/Contents.json
+d392b5ab8f14b435a1b7b061479b2f3f2ca3703a84ed3df2e5a17dfa3a312916  ./AirBattery/Assets.xcassets/Device Icon/macpro.gen2.fill.imageset/macpro.gen2.fill.svg
+23194e4da2118cf261cbb10ce03909997ce1f06e4b7b32898cef23300673461d  ./AirBattery/Assets.xcassets/Device Icon/macpro.gen3.fill.imageset/Contents.json
+8ea843cd882b65d419bf851b159eeead025608ea810b23810b5ea47c2d63ad5a  ./AirBattery/Assets.xcassets/Device Icon/macpro.gen3.fill.imageset/macpro.gen3.fill.svg
+864af3abcd9824cfbc2cbf0b9285211d97768af10d56508be676c7f9bc3637a1  ./AirBattery/Assets.xcassets/Device Icon/macstudio.fill.imageset/Contents.json
+6513117a8a1686192dfe224e3aea63020ec90b3b51c502afbd97dfeebf1a445e  ./AirBattery/Assets.xcassets/Device Icon/macstudio.fill.imageset/macstudio.fill.svg
+dfd384a18ee9512c6f0e27770c49822fa4a57ae8ca9f3da8da2a792596e8678b  ./AirBattery/Assets.xcassets/Device Icon/magicmouse.fill.imageset/Contents.json
+8696ff2cebabf01481e50735487587658ee6ac77a46b2acaed7ec99e55f69b34  ./AirBattery/Assets.xcassets/Device Icon/magicmouse.fill.imageset/magicmouse.fill.svg
+5492f973ba16cad0b5cddb71e310ef8d2c22d01a1f5b65d6df112121530ff2d3  ./AirBattery/Assets.xcassets/Device Icon/pencil.imageset/Contents.json
+443b53e7f0eab2944344f604a0863a7ede283aa5f4eaf06dae22645608e24569  ./AirBattery/Assets.xcassets/Device Icon/pencil.imageset/pencil.svg
+f106a442b3d1ca5bfd6570179e1374066e699aca82a3fe1f0e34d67c2ed61f61  ./AirBattery/Assets.xcassets/Device Icon/questionmark.circle.fill.imageset/Contents.json
+e50995e175523ddb92fac2a0601a13affa328a4f2d6a766d174e156a11997398  ./AirBattery/Assets.xcassets/Device Icon/questionmark.circle.fill.imageset/questionmark.circle.fill.svg
+989533bfb7ba848b3cece166bb8357bfd7f8d04a67ac7e66569a4dcd0d2c3da0  ./AirBattery/Assets.xcassets/Device Icon/square.dashed.imageset/Contents.json
+a1c60f6f7e38a6107753d77b8e7b142f9baa6aa09981525cb4f6e2ff9de49ccf  ./AirBattery/Assets.xcassets/Device Icon/square.dashed.imageset/inset.filled.square.dashed.svg
+ba042d23da4170cd3da3aa337a2096892faddc184937bd916c21172e8fbfb1ce  ./AirBattery/Assets.xcassets/Device Icon/trackpad.fill.imageset/Contents.json
+fdcc15de22a359a0a0df5ce01e0110bae0f7b41827e0555afb38a8d2abe751ef  ./AirBattery/Assets.xcassets/Device Icon/trackpad.fill.imageset/rectangle.filled.and.hand.point.up.left.svg
+9de8b725725179d2b11a3bdb09b650b02e0969d5b23842e1cd050f4cb0df942b  ./AirBattery/Assets.xcassets/Device Icon/visionpro.imageset/Contents.json
+788833fb50a84100f9868eea69cda66510402fe924820b6b914b6eb3416711c4  ./AirBattery/Assets.xcassets/Device Icon/visionpro.imageset/visionpro.svg
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBattery/Assets.xcassets/Other/Contents.json
+25e471d9c5df6009124864d82d8ead5dba66aed5710b0ecf71853aa4533597fb  ./AirBattery/Assets.xcassets/Other/background.imageset/Contents.json
+a4571fa42de1e3bbe92444f6a8507a3df12a848626da0af07cea2178bd055c52  ./AirBattery/Assets.xcassets/Other/background.imageset/icon_128x128@2x_副本.png
+ebb83486a558c23fe9e157fe5b36b4288a5ad3cb4a513e290cc22549ace4e57d  ./AirBattery/Assets.xcassets/Other/background_dark.imageset/Contents.json
+b41ebfc808fbe8a1673b6084f470c26a03a43418e6f75e967b55b3a9bb34c4e1  ./AirBattery/Assets.xcassets/Other/background_dark.imageset/icon_128x128@2x.png
+dd1b955a70294b055b0ed5d44c373c937af48fb87b081f5ad7c77e4dfc6a37a8  ./AirBattery/Assets.xcassets/Other/bell.circle.fill.imageset/Contents.json
+790a3e080fe2bd0504e242d1097377f3d3eb085f023daada647012947298fb41  ./AirBattery/Assets.xcassets/Other/bell.circle.fill.imageset/bell.circle.fill.svg
+384ef0d041695fd22de9545df885b92400c9979e2b3d65cdfd1cc154dad07bda  ./AirBattery/Assets.xcassets/Other/bell.circle.imageset/Contents.json
+b4cb165b7f79271b89d50e5a7a863b3f82eca1544d6428b28e2a93eb47406ba1  ./AirBattery/Assets.xcassets/Other/bell.circle.imageset/bell.circle.svg
+5ea1050a27482e7dd36024f96fe80bcfb598ea2fa1c1814e89f241b0b41e9a6d  ./AirBattery/Assets.xcassets/Other/blank.imageset/Contents.json
+3eb10792d1f0c7e07e7248273540f1952d9a5a2996f4b5df70ab026cd9f05517  ./AirBattery/Assets.xcassets/Other/blank.imageset/blank.png
+86d58738c8c3b007ec38fadd48713c05bb8455c7317bca56fab9b97e3956e130  ./AirBattery/Assets.xcassets/Other/bolt.square.fill.imageset/Contents.json
+fa55c92e9cd4aeb3e633a0a221d7527962cfb90ca6c210a45b175776bbabc6bc  ./AirBattery/Assets.xcassets/Other/bolt.square.fill.imageset/bolt.square.fill.svg
+725b6c9172ac0365a48dcf0a81ea096dd5cba74067d17008c48c3842ac316dcb  ./AirBattery/Assets.xcassets/Other/eye.slash.circle.imageset/Contents.json
+3abc5cda6bfe10c298cc686a62fb6dfac95bd5f7a1be9f19ef7bef914748cac6  ./AirBattery/Assets.xcassets/Other/eye.slash.circle.imageset/eye.slash.circle.svg
+323a9fcf474ddd7d95850779439fb5377bc1500cc844b08f56954fbc547006bd  ./AirBattery/Assets.xcassets/Other/list.clipboard.fill.circle.imageset/Contents.json
+339fab1a251755d78afca14a14b5ccab9dc062441d8b8a7f8fa7b37372b7254c  ./AirBattery/Assets.xcassets/Other/list.clipboard.fill.circle.imageset/list.clipboard.fill.circle.svg
+cae870a0616e69740f803bb877075763dd225909f85cf9b97997d2f3a0be202a  ./AirBattery/Assets.xcassets/Other/pin.circle.fill.imageset/Contents.json
+f8828adcd97b2d7dd261b3cf45c1113d2c52b89f81053ce2aaa346c49de3fbc0  ./AirBattery/Assets.xcassets/Other/pin.circle.fill.imageset/pin.circle.fill.svg
+2d84ec381f06b2b3b107e050dbe9035ca5c87b4642b8abf481ea05e32f2455b6  ./AirBattery/Assets.xcassets/Other/pin.circle.imageset/Contents.json
+688afcbc97c100bf21f949c373947395352da5e05bf23a6a845602f109c0f261  ./AirBattery/Assets.xcassets/Other/pin.circle.imageset/pin.circle.svg
+8b8257661e214f166cbe2e5373a2a7c2b77a7e83dd52ca32f80f483ce482f0db  ./AirBattery/Assets.xcassets/Other/sunglasses.fill.imageset/Contents.json
+28706c95d217d675efdabe1c9164c54e7ed78ad52f77b8c2898f08d6c6e34fc4  ./AirBattery/Assets.xcassets/Other/sunglasses.fill.imageset/sunglasses.fill.svg
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBattery/Assets.xcassets/Settings/Contents.json
+eee2a2603de2bbcd7c0fef4ac459854d1a3ca4d8abe72889f3af70186ecb00c5  ./AirBattery/Assets.xcassets/Settings/blacklist.imageset/Contents.json
+6397c140fda4c592092915f9da652503920ac10d8cc86269f9424d918d1ccccc  ./AirBattery/Assets.xcassets/Settings/blacklist.imageset/blacklist.png
+c529b2a0152600c6e05dcb2274338fdef6a5f7f9a274facb969be16f558f9d84  ./AirBattery/Assets.xcassets/Settings/debug.imageset/Contents.json
+bc0f946e0ecfed6933ca276190996dd8552ef8535f3062a646cd14e9a036c4f6  ./AirBattery/Assets.xcassets/Settings/debug.imageset/debug.png
+3180157d859f53907b2ba2e6e1f1f0f161f35e41452ca7ba5e3431d916bbd895  ./AirBattery/Assets.xcassets/Settings/dock.imageset/Contents.json
+ba0bf817452e3a9df6ef42ef17a08f21d2ae01ea937ba3b24a38114c8bcf4e5a  ./AirBattery/Assets.xcassets/Settings/dock.imageset/dock_menubar.png
+84233cd9ba623b1d3c16c5335a2717fae77cd04529af5987ecae55c47dc8236c  ./AirBattery/Assets.xcassets/Settings/gear.imageset/Contents.json
+4d5b4abceee4ebe4b9b917ac682665fa09e51d7efee558dfaffbbfb8679a673a  ./AirBattery/Assets.xcassets/Settings/gear.imageset/gear.png
+61a7e190404b09d6e16b4238691b6ddd26655da20855c946b4ddbbc3a026987e  ./AirBattery/Assets.xcassets/Settings/nearbility.imageset/Contents.json
+3b506a74bfeb8c3dd6eda334e3ad0804e364f8ef93f54b3a21d7b2e778bd1294  ./AirBattery/Assets.xcassets/Settings/nearbility.imageset/nearbility.png
+6fed8d2db378262d7ee22bd736281e1048a3c4baaa4fd2e71e6f6725ced864fb  ./AirBattery/Assets.xcassets/Settings/nearcast.imageset/Contents.json
+3f0c737c55019684e0cce1fa839d2ec67fa3eadf9ae8cdd57e257b4bf126b706  ./AirBattery/Assets.xcassets/Settings/nearcast.imageset/nearcast.png
+88ed3b39a9063a893b666adb86d02f983881217b15858c053dd855b6f34c0d6e  ./AirBattery/Assets.xcassets/Settings/widget.imageset/Contents.json
+9935075b43ba17ce770d827075afb6c99b786413ff554786420925a53290fa6b  ./AirBattery/Assets.xcassets/Settings/widget.imageset/widget.png
+720f4bf49341134d6834f03cf18329bbeaed9e206b7dcc2b0bccefc0c1b9e168  ./AirBattery/Base.lproj/Credits.rtf
+8efd18c2e2255c6b3c130f5619afb8714a3e5ef7f60be95af75059d672aad84e  ./AirBattery/BatteryInfo/AirBatteryModel.swift
+ff87b51e1de0348fe683db2ba3df5c4c4812fa5aa5d6393e7a254d3168729b3e  ./AirBattery/BatteryInfo/BLEBattery.swift
+b9d5da81ef84115cfcf3475fa8ae8dc8c95ba10cbf2baeeb4bfabc5c38897245  ./AirBattery/BatteryInfo/BTDBattery.swift
+4bd56c847098bafcbeb54ab12d69b8d98776201fef55a0f809344bfafed192a0  ./AirBattery/BatteryInfo/BatteryHistory.swift
+f8ea769515d86a627fc5e0fe1f0855fbb4f00025a68e19a0208af6188ab74d9a  ./AirBattery/BatteryInfo/HistoryChartData.swift
+ad9910a5da0730276b8825621bf2d1b43e108c79fe7d8719cdd65100b4bac5a4  ./AirBattery/BatteryInfo/IDeviceBattery.swift
+b0972db875e9e14b4bbf2ac858fe7c2002c564397ee8915a6c220aaa91637218  ./AirBattery/BatteryInfo/InternalBattery.swift
+9108866240ea24c13e0bacfb3731a6ac79403d3e967f74ae5e26194b502ec60e  ./AirBattery/BatteryInfo/MagicBattery.swift
+4a2ac1f713130c465229e3592d25c253c64cb61debdec28a5ebd659de18e1b33  ./AirBattery/Info.plist
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBattery/Preview Content/Preview Assets.xcassets/Contents.json
+31a7d1372d1ffbfdf299fd9b2b0db0d858c52cb8d899cb60baec7e12f0db8d07  ./AirBattery/Supports/AirBatteryApp.swift
+175478e47a3bc3642b96f6a5c373206b350028e425543321d09b598fe557f83d  ./AirBattery/Supports/AppleScript.swift
+dd1144f270b9a34bcc06f3ac96efd8edd32567715943d1f21f672d45f72686ea  ./AirBattery/Supports/BTTool.swift
+88e10aa8b85dfad413e030d32cca044fda36d1325f26b0dd25839d0b94af934b  ./AirBattery/Supports/CommandLineTool.swift
+5f7d182c89d83163f5a2ca08c0d0b58026247a89e0c27f07a991554c376c476f  ./AirBattery/Supports/GroupForm.swift
+b471e8ce85424935388d2e111af1afdfaa337940701734a71e6f5e5c6c41c4aa  ./AirBattery/Supports/InfoButton.swift
+a0b10c16b0df2a92308dd82dce4638c6e58f743b5648da004c05a8b14cd3f8f6  ./AirBattery/Supports/Multipeer.swift
+5ef983a7e49737a49bd557da7cbc9cb578c0beaf786c50ddd6a73b1c0f186d31  ./AirBattery/Supports/Scriptable.sdef
+11d7f45ceacb25da988566f6d23bba05969ffc6d519ef5a554779c9f2a486d8a  ./AirBattery/Supports/Sparkle.swift
+5704eb61a49c88c6c266ce0b017cace25c8875e6adbca8e5d9649ea176d20b5d  ./AirBattery/Supports/Supports.swift
+ab52e8a837003d721f9ef4745ff8c265e814fc9a33bacf8d0ce977da87b959d1  ./AirBattery/Supports/WindowAccessor.swift
+1941afc3be1dc0b90fbb3159325e4f594bb25b9b7f9d9d43d84e21154dcd7d0e  ./AirBattery/Supports/logReader.sh
+5a0b0703eb54d24bf60c9f8a7fc41071c4f042108e9cec21ecf4d10d1960fc70  ./AirBattery/ViewModel/BatteryAlertView.swift
+5d881bd1d386856c5bb8709ce31ea5045812153ae333744cc284ae9506720c4f  ./AirBattery/ViewModel/BatteryView.swift
+4aa1c9a854636d594dc9baf4ba6545ecc6ba83a8ebe60cb8c74f60adfa187868  ./AirBattery/ViewModel/ContentView.swift
+c9e1a0cf50498431502d05fcee0d783d442a0279cc77e231b1a620552a6eb6ca  ./AirBattery/ViewModel/HistoryWindow.swift
+9e4edffa9510cbed21580c51ae873e3d3475ef4e7b958eb7048032e7aea86d28  ./AirBattery/ViewModel/SettingsView.swift
+412e37c8b33bd2695bb2189367055b3621956c78cb3eab921431515a56710364  ./AirBattery/en.lproj/Localizable.strings
+7619c753cac95d4740220223bde48a032606fcaccde5e546f9bc444c81ab356d  ./AirBattery/libimobiledevice/COPYING
+e8923c173e6268119a99fca2f861ed5656a66d02489c2315e2b5f18790879fbf  ./AirBattery/libimobiledevice/PROVENANCE.txt
+cf8a4db69221370e65a152a07ba16be3556d9358e13d0c8c9e7bed61cd9c6cce  ./AirBattery/libimobiledevice/bin/idevice_id
+ca5149a6aff020d1f7ba9fd82ec53c7fa1284e32fd46afee18b88c7e9a40b752  ./AirBattery/libimobiledevice/bin/ideviceinfo
+fd91c1e3aaad28d997b42a5d09300755fd6910855904615bb9aae2084a4e9950  ./AirBattery/libimobiledevice/bin/idevicesyslog
+e24e0f49dbf7f9fc7a8c20df36bb81d2cc727d5070f348037d6922547e1138fb  ./AirBattery/libimobiledevice/bin/watchbattery
+429a59636d6241be1e2eb1db43aef5710991bf5eea342222f2d465319b4f932b  ./AirBattery/libimobiledevice/bin/wificonnection
+c672a362ed2a009ba6e2faa3b1c3f2f4012afe8c12611f0ca56dedf349793dd2  ./AirBattery/libimobiledevice/bin/wificonnection.c
+7e12601ef9bee67d2c716100bec67d6b68d998e157bf082fcc3adad71fd09753  ./AirBattery/libimobiledevice/lib/libcrypto.3.dylib
+f90c46e08210dbea3eddfce4190aa3bbf02e9b758a6d8bf7517fa21c580c1c2c  ./AirBattery/libimobiledevice/lib/libimobiledevice-1.0.6.dylib
+74d8fe47afed4c9e8a74b2aef2a056f77eb9d6282697fc11b5b81bc1b8f6d65d  ./AirBattery/libimobiledevice/lib/libimobiledevice-glue-1.0.0.dylib
+a79c159173a9b1c273bc27ba4bdc1dd0f541498e691d8ef2e446bbcd8d0567cf  ./AirBattery/libimobiledevice/lib/libplist-2.0.4.dylib
+d4c76e6d3f25b031832b5368e7f9655fbf4057b8fd7b5c5082c03755db8feffa  ./AirBattery/libimobiledevice/lib/libssl.3.dylib
+43835337eb86f535b03e4d84142ee688f33751127add748c869d2ae3ad2ec471  ./AirBattery/libimobiledevice/lib/libusbmuxd-2.0.6.dylib
+f507f29177c98d7028182ce7a9e7dd78afc23af7979f040731abe8d6a3c8c0b1  ./AirBattery/zh-Hans.lproj/Credits.rtf
+ad5dcffa998d9c3f8030a0510245716c18fb0f44b44032e9e36e6a883db1a84a  ./AirBattery/zh-Hans.lproj/InfoPlist.strings
+cc202413c403facfef739e493907479a41d593cae4d9b7dd163651811fa88a64  ./AirBattery/zh-Hans.lproj/Localizable.strings
+2bfe697b00a5f276f2003b3f6658459566d0b7a08d4bad2fd01035c7bda49596  ./AirBattery/zh-Hant.lproj/Credits.rtf
+f85567ac8827b9a73fc62fb225b0a45041fc42a08449a6e55594173701c43859  ./AirBattery/zh-Hant.lproj/InfoPlist.strings
+a277e1a8d7467d4a8970efde8ee77d449311965497f3b4d41454ab6f00334346  ./AirBattery/zh-Hant.lproj/Localizable.strings
+476a55c835e39b5334f09ecec40b574c0c959137d5d5e6273050cfa24870280d  ./AirBatteryHelper/AirBatteryHelper.entitlements
+2d11be641031446e2e1cae816b190ca23cb68d1d9b9b26b3e6b3d7b2a7fc3bf3  ./AirBatteryHelper/AirBatteryHelperApp.swift
+9af65086fa30b49252fae1a1225731691de794f7775af74d71befeb507d12b7c  ./AirBatteryHelper/Assets.xcassets/AccentColor.colorset/Contents.json
+a93d059297d6108109bbdf46e8424cb53bb45d141a98de62122c9ab8ec8709b7  ./AirBatteryHelper/Assets.xcassets/AppIcon.appiconset/Contents.json
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBatteryHelper/Assets.xcassets/Contents.json
+0fd49ba3c3585c709678e0046a821c3c60685ec7063720d30d3a3448be3a208b  ./AirBatteryHelper/Preview Content/Preview Assets.xcassets/Contents.json
+05a012e30610a92e61f8891d04474cc6a8b2c0af1ff17f6038499205fec35fe7  ./AirBatteryHelper/main.swift
+8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef  ./LICENSE
+f42acfcf30a2e46b0442582b801b133269d058bfd0e2cade850314fd6bf32d53  ./README.md
+9c3511e68db0af620685d204ff2955b50d0bc0dc381aab9fe84dfc9c59cec099  ./README_zh.md
+51de5fc7eba483b24057aa310990e3dd0f79df361d1483fa11856c3534a14d59  ./abt/main.swift
+c1a3500251627c5a99316fd9424aa885a819a934314c3a639f8d16bf1881afb7  ./appcast.xml
+15f383dc007f8cf5e88e63ba64e634a6f74a81ff81393735536942df74b2fd9b  ./img/donate.png
+eac9394f3c7640a80bfd8166afa413975282514b9200e60e8323e0654b41192c  ./img/preview.png
+8472d78851c82288d575fefd9a79f8f21b470130d112d4f43244507c819225e4  ./img/preview_dark.png
+376061bed84b5898420342b1b1a8032f55de9fa8e658b4429ba3c129aedda602  ./release/BUILDING.md
+9ca930593dfdcf524ff16706fd8dcaa9c8b5c2125b745827c5b3cab664964c3b  ./release/Credits.rtf
+dd8d44d59c4f73c7fd57fa9509b23e60eb577dcec76ef3d84ee681cec5f81473  ./release/MODIFICATIONS.md
+a65aa926bfa1f76511cddcad583bd4d94820086e33c31e11d956e8fe78697279  ./release/NOTICES_HEADER.md
+b3a8f2e572edffe16c84f8c4e85a9ca5716a2b455883a3056cc3d22fd87f56c2  ./release/RELEASE_NOTES.md
+32162736ac87214bf0e8908fa98d8201d69956121805dc88fdf77915984210bb  ./release/THIRD_PARTY_SOURCE.md
+82b89ab4c50187446895470e6deb93874f7a622bf2a0d392ad5611206ffcc8d8  ./scripts/build-helpers.sh
+b757f5b66c686a5d2c848a6e127573561fcb4d0f65bf2feeb8ea5b56e60a41ca  ./scripts/helpers/sources.lock
+5f87fdabe90744bc55227f1be3e191f89ae7d78fa660725dd844c3db394b1784  ./scripts/helpers/watchbattery.c
+8b3b029b928e5acfedefd96ac78a5c135be5a4fe36ee0318e1730788cb6c262a  ./scripts/release.sh
+6a76e01b442f4506786425fdcc706a1029ddeec60f64461ee1cff0e887900b81  ./tests/main.swift
+8d63e08dadad7afe937aed05cdacb91a6af2bd9274afe879e15331bc58746a62  ./tests/run-history-tests.sh
+81651dd10ae8cb2e097c4e6c737a96fec61a0fa910d4be7e53a24da93ef87b7c  ./widget/AppIntent.swift
+0ebb861f5e6093a22f29ce933564c6897d329454a440ab4fd0528f9cce7f6e6f  ./widget/BatteryWidget.swift
+66857814e9245f9b09e110c7936159c3243d4eea543d5b9a2822798135bd5bb1  ./widget/BatteryWidget2.swift
+387b3f69fe16fbb565917c6c0272a3c6678ac3e36178853beb318ec9c13cdf67  ./widget/BatteryWidget3.swift
+567714e28ae489b0ac30b44b10e76d6a347bc7547f80811535e4fec28f2ad9cf  ./widget/Info.plist
+b746c74b201e6af4e0864fbd1f4f629f96156a7ec4b7208bc995d0a5089bb592  ./widget/widget.entitlements
+df9c9b1bff2cffbb2730e3ce354e4899100277a6c2c9e9108280c32db3b0201a  ./widget/widgetBundle.swift
