@@ -82,7 +82,7 @@ class IDeviceBattery {
                     if let level = b.filter({ $0.contains("BatteryCurrentCapacity") }).first?.components(separatedBy: ": ").last,
                        let charging = b.filter({ $0.contains("BatteryIsCharging") }).first!.components(separatedBy: ": ").last {
                         AirBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: deviceName, deviceModel: model, batteryLevel: Int(level)!, isCharging: Bool(charging)! ? 1 : 0, lastUpdate: lastUpdate))
-                        if let watchInfo = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/comptest", arguments: [id]) {
+                        if let watchInfo = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/watchbattery", arguments: [id], timeout: 25) {
                             let w = watchInfo.components(separatedBy: .newlines)
                             if let watchID = w.filter({ $0.contains("Checking watch") }).first?.components(separatedBy: " ").last,
                                let watchName = w.filter({ $0.contains("DeviceName") }).first?.components(separatedBy: ": ").last,

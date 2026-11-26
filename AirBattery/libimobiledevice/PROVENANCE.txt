@@ -1,0 +1,31 @@
+Helper binaries in this folder were built from source by scripts/build-helpers.sh.
+toolchain: Apple clang version 21.0.0 (clang-2100.4.1.1); macOS SDK 27.2; built 2026-11-25T12:10:58Z
+
+## Sources (name, kind, url, pin, version)
+m4 tarball https://ftpmirror.gnu.org/m4/m4-1.4.21.tar.xz f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66 1.4.21
+autoconf tarball https://ftpmirror.gnu.org/autoconf/autoconf-2.73.tar.gz 259ddfa3bddc799cfb81489cc0f17dfdf1bd6d1505dda53c0f45ff60d6a4f9a7 2.73
+automake tarball https://ftpmirror.gnu.org/automake/automake-1.20.tar.xz f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248 1.20
+libtool tarball https://ftpmirror.gnu.org/libtool/libtool-2.6.2.tar.xz 2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e 2.6.2
+openssl tarball https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz 603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a 3.5.9
+libplist git https://github.com/libimobiledevice/libplist.git 082b69db5dba8d53d828a0741eb5bcef10849951 2.3.0-29-g082b69d
+libimobiledevice-glue git https://github.com/libimobiledevice/libimobiledevice-glue.git 6d72e57c34002024f49990ed34a5b12a3d81e931 1.0.0-11-g6d72e57
+libusbmuxd git https://github.com/libimobiledevice/libusbmuxd.git 07cd6f774fd444f981ade6e75e10962ba0439350 2.0.2-34-g07cd6f7
+libimobiledevice git https://github.com/libimobiledevice/libimobiledevice.git 73b6fd183872096f20e6d1007429546a317a7cb1 1.3.0-210-g73b6fd1
+
+## Other sources (sha256)
+5f87fdabe90744bc55227f1be3e191f89ae7d78fa660725dd844c3db394b1784  scripts/helpers/watchbattery.c
+c672a362ed2a009ba6e2faa3b1c3f2f4012afe8c12611f0ca56dedf349793dd2  AirBattery/libimobiledevice/bin/wificonnection.c
+82b89ab4c50187446895470e6deb93874f7a622bf2a0d392ad5611206ffcc8d8  scripts/build-helpers.sh
+
+## Binaries as installed (sha256, ad-hoc signed; release signing changes these)
+cf8a4db69221370e65a152a07ba16be3556d9358e13d0c8c9e7bed61cd9c6cce  bin/idevice_id
+ca5149a6aff020d1f7ba9fd82ec53c7fa1284e32fd46afee18b88c7e9a40b752  bin/ideviceinfo
+fd91c1e3aaad28d997b42a5d09300755fd6910855904615bb9aae2084a4e9950  bin/idevicesyslog
+429a59636d6241be1e2eb1db43aef5710991bf5eea342222f2d465319b4f932b  bin/wificonnection
+e24e0f49dbf7f9fc7a8c20df36bb81d2cc727d5070f348037d6922547e1138fb  bin/watchbattery
+a79c159173a9b1c273bc27ba4bdc1dd0f541498e691d8ef2e446bbcd8d0567cf  lib/libplist-2.0.4.dylib
+74d8fe47afed4c9e8a74b2aef2a056f77eb9d6282697fc11b5b81bc1b8f6d65d  lib/libimobiledevice-glue-1.0.0.dylib
+43835337eb86f535b03e4d84142ee688f33751127add748c869d2ae3ad2ec471  lib/libusbmuxd-2.0.6.dylib
+f90c46e08210dbea3eddfce4190aa3bbf02e9b758a6d8bf7517fa21c580c1c2c  lib/libimobiledevice-1.0.6.dylib
+d4c76e6d3f25b031832b5368e7f9655fbf4057b8fd7b5c5082c03755db8feffa  lib/libssl.3.dylib
+7e12601ef9bee67d2c716100bec67d6b68d998e157bf082fcc3adad71fd09753  lib/libcrypto.3.dylib
