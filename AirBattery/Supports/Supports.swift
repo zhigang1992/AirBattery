@@ -20,6 +20,20 @@ let nearCastTimer = Timer.publish(every: TimeInterval(60 * updateInterval + Int(
 let widgetViewTimer = Timer.publish(every: TimeInterval(60 * updateInterval), on: .main, in: .common).autoconnect()
 let macID = getMacModelIdentifier()
 let isoFormatter = ISO8601DateFormatter()
+/// Set by the app (MagicBattery is not part of the CLI/widget targets) to map a Bluetooth address to its device name.
+var logNameResolver: (String) -> String = { _ in "" }
+/// Set by the app: find a connected Bluetooth device's (name, address) by USB vendor/product id. bluetoothd redacts
+/// the address and name in its log ("BDA <private>"), so for some headsets only vid/pid identify the device.
+var logVidPidResolver: (String, String) -> (name: String, address: String)? = { _, _ in nil }
+/// Parse the time field emitted by logReader.sh (local time, no zone) or a zoned ISO-8601 string.
+func parseLogTime(_ s: String) -> Date? { isoFormatter.date(from: s) ?? localLogTimeFormatter.date(from: s) }
+let localLogTimeFormatter: DateFormatter = {
+    let f = DateFormatter()
+    f.locale = Locale(identifier: "en_US_POSIX")
+    f.timeZone = .current
+    f.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
+    return f
+}()
 var lowPowerNoteDelay = [String: Double]()
 
 // Serialized incremental log reader for Enhanced HID scans
@@ -36,6 +50,15 @@ class LogReader {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.dateFormat = "yyyy-MM-dd HH:mm:ss ZZZZZ"
+        return f
+    }()
+
+    // `log show --start` only accepts "YYYY-MM-DD HH:MM:SS+ZZZZ" (no space, no colon in the offset). The stored cursor
+    // (`fmt`, "... +08:00") was passed straight through, `log` rejected it, and the incremental scan silently returned nothing.
+    private let startFmt: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd HH:mm:ssZZZ"
         return f
     }()
 
@@ -76,10 +99,10 @@ class LogReader {
     private func computeStart(_ trigger: Trigger) -> String? {
         if lastTS.isEmpty {
             let t = Date(timeIntervalSinceNow: -20*60)
-            return fmt.string(from: t)
+            return startFmt.string(from: t)
         }
         if let prev = fmt.date(from: lastTS) {
-            return fmt.string(from: prev.addingTimeInterval(-2))
+            return startFmt.string(from: prev.addingTimeInterval(-2))
         }
         return nil
     }
@@ -93,14 +116,19 @@ class LogReader {
         let parent = ud.string(forKey: "deviceName") ?? "Mac"
         for line in output.split(separator: "\n") {
             if let json = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any] {
-                let mac = json["mac"] as? String ?? ""
+                var mac = json["mac"] as? String ?? ""
                 var name = json["name"] as? String ?? ""
                 let type = json["type"] as? String ?? "hid"
                 let time = json["time"] as? String ?? ""
                 let level = json["level"] as? Int ?? 0
                 let status = (json["status"] as? String == "+") ? 1 : 0
+                // bluetoothd redacts the name in the log ("Nm <private>"); resolve it from the system Bluetooth profile by address.
+                if mac.isEmpty, let hit = logVidPidResolver(json["vid"] as? String ?? "", json["pid"] as? String ?? "") { mac = hit.address; name = hit.name }
+                if name.isEmpty { name = logNameResolver(mac) }
                 if name.isEmpty { name = "\(type) (\(mac))" }
-                AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: isoFormatter.date(from: time)?.timeIntervalSince1970 ?? 0.0))
+                // The log time is local time without a zone ("2026-11-23T18:37:59.363"); isoFormatter alone rejected it, so realUpdate was always 0.
+                let logTime = parseLogTime(time)
+                AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: logTime?.timeIntervalSince1970 ?? 0.0))
             }
         }
     }

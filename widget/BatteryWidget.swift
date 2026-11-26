@@ -8,6 +8,12 @@
 import WidgetKit
 import SwiftUI
 
+// Dev builds use other bundle IDs; the widget is "<app id>.widget". Upstream default stays com.lihaoyun6.AirBattery.
+let mainAppBundleID: String = {
+    let id = Bundle.main.bundleIdentifier ?? "com.lihaoyun6.AirBattery.widget"
+    return id.hasSuffix(".widget") ? String(id.dropLast(".widget".count)) : id
+}()
+
 let fd = FileManager.default
 let ud = UserDefaults.standard
 let ncFolder = fd.urls(for: .documentDirectory, in: .userDomainMask).first!.appendingPathComponent("NearcastData")
@@ -21,7 +27,7 @@ struct ViewSizeTimelineProviderNew: AppIntentTimelineProvider {
     func snapshot(for configuration: ConfigurationAppIntent, in context: Context) async -> SimpleEntry {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
-        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == "com.lihaoyun6.AirBattery" { mainApp = true } }
+        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == mainAppBundleID { mainApp = true } }
         var data = AirBatteryModel.readData()
         let ncFiles = getFiles(withExtension: "json", in: ncFolder)
         for ncFile in ncFiles {
@@ -39,7 +45,7 @@ struct ViewSizeTimelineProviderNew: AppIntentTimelineProvider {
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
-        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == "com.lihaoyun6.AirBattery" { mainApp = true } }
+        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == mainAppBundleID { mainApp = true } }
         var data = AirBatteryModel.readData()
         let ncFiles = getFiles(withExtension: "json", in: ncFolder)
         for ncFile in ncFiles {
@@ -66,7 +72,7 @@ struct ViewSizeTimelineProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping (SimpleEntry) -> Void) {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
-        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == "com.lihaoyun6.AirBattery" { mainApp = true } }
+        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == mainAppBundleID { mainApp = true } }
         var data = AirBatteryModel.readData()
         let ncFiles = getFiles(withExtension: "json", in: ncFolder)
         for ncFile in ncFiles {
@@ -86,7 +92,7 @@ struct ViewSizeTimelineProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<SimpleEntry>) -> Void) {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
-        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == "com.lihaoyun6.AirBattery" { mainApp = true } }
+        for app in apps as [NSRunningApplication] { if app.bundleIdentifier == mainAppBundleID { mainApp = true } }
         var data = AirBatteryModel.readData()
         let ncFiles = getFiles(withExtension: "json", in: ncFolder)
         for ncFile in ncFiles {

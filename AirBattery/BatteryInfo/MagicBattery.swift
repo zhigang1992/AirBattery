@@ -306,6 +306,20 @@ class MagicBattery {
         }
     }
     
+    /// Connected device whose vendor/product id match (ids like "0x054C"/"0x0F8A", case-insensitive).
+    func getDeviceByVidPid(vid: String, pid: String) -> (name: String, address: String)? {
+        guard !vid.isEmpty, !pid.isEmpty,
+              let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
+              let raw = json["SPBluetoothDataType"] as? [Any], let top = raw.first as? [String: Any],
+              let connected = top["device_connected"] as? [Any] else { return nil }
+        for entry in connected {
+            if let d = entry as? [String: Any], let n = d.keys.first, let info = d[n] as? [String: Any],
+               let v = info["device_vendorID"] as? String, let p = info["device_productID"] as? String, let a = info["device_address"] as? String,
+               v.caseInsensitiveCompare(vid) == .orderedSame, p.caseInsensitiveCompare(pid) == .orderedSame { return (n, a) }
+        }
+        return nil
+    }
+
     func getOtherBTBattery() {
         //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return }
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
@@ -320,7 +334,7 @@ class MagicBattery {
                            let type = info["device_minorType"] as? String,
                            (info["device_vendorID"] as? String) != "0x004C" {
                             guard let batLevel = Int(level.replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "%", with: "")) else { return }
-                            AirBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: n, batteryLevel: batLevel, isCharging: 0, lastUpdate: Date().timeIntervalSince1970))
+                            AirBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: n, batteryLevel: batLevel, isCharging: 0, lastUpdate: Date().timeIntervalSince1970), source: "system_profiler:device_batteryLevelMain", chargingKnown: false)
                         }
                     }
                 }
@@ -339,7 +353,8 @@ class MagicBattery {
                 if connected && !device.isAppleDevice {
                     if let battery = device.getValue(forKey: "batteryPercentSingle") as? Int, let name = name, let address = address, battery != 0 {
                         let type = getDeviceType(address.replacingOccurrences(of: "-", with: ":").uppercased(),"")
-                        AirBatteryModel.updateDevice(Device(deviceID: address, deviceType: type, deviceName: name, batteryLevel: battery, isCharging: 0, lastUpdate: Date().timeIntervalSince1970))
+                        // Private, undocumented IOBluetoothDevice property read through KVC (see getValue). Unstable across macOS releases; only runs when "readBTDevice" is on.
+                        AirBatteryModel.updateDevice(Device(deviceID: address, deviceType: type, deviceName: name, batteryLevel: battery, isCharging: 0, lastUpdate: Date().timeIntervalSince1970), source: "iobluetooth-private:batteryPercentSingle", chargingKnown: false)
                     }
                     //let left = device.getValue(forKey: "batteryPercentLeft") as? Int
                     //let right = device.getValue(forKey: "batteryPercentRight") as? Int

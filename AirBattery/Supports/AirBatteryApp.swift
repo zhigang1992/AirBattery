@@ -10,6 +10,7 @@ import WidgetKit
 import UserNotifications
 import IOBluetooth
 import Sparkle
+import ServiceManagement
 
 let fd = FileManager.default
 let ud = UserDefaults.standard
@@ -33,7 +34,7 @@ struct AirBatteryApp: App {
     init() {
         // If you want to start the updater manually, pass false to startingUpdater and call .startUpdater() later
         // This is where you can also pass an updater delegate if you need one
-        updaterController = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+        updaterController = SPUStandardUpdaterController(startingUpdater: updatesConfigured, updaterDelegate: nil, userDriverDelegate: nil)
         registerNotificationCategory()
     }
     
@@ -55,6 +56,12 @@ struct AirBatteryApp: App {
                             }
                         })
                 )
+        }
+        .commands {
+            CommandGroup(after: .windowArrangement) {
+                Button("Battery History") { MainWindowController.shared.show() }
+                    .keyboardShortcut("0", modifiers: .command)
+            }
         }
     }
 }
@@ -97,9 +104,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     }
     
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        // 用户点击 Dock 图标时会调用这个方法
+        // Dock icon / app reopen: reveal the history window (created once; collectors are not touched).
+        if !MainWindowController.shared.isVisible || !flag {
+            MainWindowController.shared.show()
+            return false
+        }
         if showOn == "sbar" || showOn == "none" {
-            openSettingPanel()
+            MainWindowController.shared.show()
             return false
         }
         if dockWindow.isVisible {
@@ -225,7 +236,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceIsConnected(notification:fromDevice:)))
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURLEvent(_:replyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
         //if let window = NSApplication.shared.windows.first { window.close() }
-        launchAtLogin = NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == "com.lihaoyun6.AirBatteryHelper" }
+        launchAtLogin = NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == loginHelperBundleID }
         print("⚙️ Launch AirBattery at login = \(launchAtLogin)")
         print("⚙️ Icon mode = \(showOn)")
         if ncGroupID != "" { if nearCast { netcastService.resume() } }
@@ -236,6 +247,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
         UNUserNotificationCenter.current().delegate = self
         
+        // Battery history (SQLite): one session per app run; collectors below append samples via AirBatteryModel.updateDevice.
+        logNameResolver = { MagicBattery.shared.getDeviceName($0, "") }
+        logVidPidResolver = { MagicBattery.shared.getDeviceByVidPid(vid: $0, pid: $1) }
+        BatteryHistory.shared?.beginSession(appID: BatteryHistory.appID)
+        Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { _ in
+            let ib = getPowerState()
+            if ib.hasBattery { AirBatteryModel.recordHistory(ib2ab(ib)) }
+        }
         bleBattery.startScan()
         btdBattery.startScan()
         MagicBattery.shared.startScan()
@@ -279,6 +298,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         let opts: ProcessInfo.ActivityOptions = [.automaticTerminationDisabled, .suddenTerminationDisabled]
         keepAliveActivity = ProcessInfo.processInfo.beginActivity(options: opts, reason: "AirBattery menu bar monitoring")
 
+        // Main history window. Opened at launch unless `defaults write <app id> openMainWindowAtLaunch -bool NO`.
+        // Shown without stealing focus; the menu-bar panel and Settings keep working as before.
+        if ud.object(forKey: "openMainWindowAtLaunch") as? Bool ?? true {
+            DispatchQueue.main.async { MainWindowController.shared.show(activate: false) }
+        }
+
         if showOn == "dock" || showOn == "both" {
             let tipID = "ab.docktile-power.note"
             let never = ud.object(forKey: "neverRemindMe") as! [String]
@@ -289,21 +314,30 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
         
         if readBTHID {
+            // Bootstrap Enhanced HID scan incrementally with a short initial window.
+            // Local change: scheduled before the modal tip below, because runModal() blocks until the user answers,
+            // which meant the scan never started on an unattended launch. Also re-run every 5 minutes: bluetoothd only
+            // logs headset battery on change/connect, so event triggers alone left long gaps.
+            DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+                LogReader.shared.run(.bootstrap)
+            }
+            let hidTimer = Timer(timeInterval: 300, repeats: true) { _ in
+                DispatchQueue.global().async { LogReader.shared.run(.wake) }
+            }
+            RunLoop.main.add(hidTimer, forMode: .common)  // .common so it also fires while the modal tip is up
             let tipID = "ab.third-party-device.note"
             let never = ud.object(forKey: "neverRemindMe") as! [String]
             if !never.contains(tipID) {
                 let alert = createAlert(title: "AirBattery Tips".local, message: "If some of your devices shows battery level in the Bluetooth menu, but AirBattery doesn't find it. Try disconnecting and reconnecting it, and wait a few minutes.".local, button1: "Don't remind me again", button2: "OK")
                 if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
             }
-            // Bootstrap Enhanced HID scan incrementally with a short initial window
-            DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
-                LogReader.shared.run(.bootstrap)
-            }
         }
     }
     
     func applicationWillTerminate(_ notification: Notification) {
         if let act = keepAliveActivity { ProcessInfo.processInfo.endActivity(act) }
+        BatteryHistory.shared?.flush()
+        BatteryHistory.shared?.endSession()
 
         _ = process(path: "/usr/bin/killall", arguments: ["idevicesyslog"])
     }
@@ -513,9 +547,12 @@ func refeshPinnedBar(unpin: String? = nil) {
     pinnedItems.removeAll{ expNames.contains($0.button?.toolTip ?? "") }
 }
 
+// Login helper ID follows the app ID (upstream: com.lihaoyun6.AirBatteryHelper).
+let loginHelperBundleID = (Bundle.main.bundleIdentifier ?? "com.lihaoyun6.AirBattery") + "Helper"
+
 @discardableResult
 func ensureLoginItem(enabled: Bool) -> Bool {
-    let helperBundleIdentifier = "com.lihaoyun6.AirBatteryHelper"
+    let helperBundleIdentifier = loginHelperBundleID
     if #available(macOS 13.0, *) {
         do {
             if enabled {

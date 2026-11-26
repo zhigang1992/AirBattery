@@ -30,7 +30,8 @@ class BTDBattery {
                 for name in names {
                     if var device = AirBatteryModel.getByName(name) {
                         device.lastUpdate = Date().timeIntervalSince1970
-                        AirBatteryModel.updateDevice(device)
+                        // Still-connected refresh of a cached value, not a new measurement: keep it out of the history.
+                        AirBatteryModel.updateDevice(device, record: false)
                     }
                 }
             }
@@ -80,7 +81,7 @@ class BTDBattery {
             if name == "" { name = "\(type) (\(mac))" }
             if connected.contains(mac) {
                 if let index = allDevices.firstIndex(of: name) { allDevices[index] = name } else { allDevices.append(name) }
-                AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: isoFormatter.date(from: time)?.timeIntervalSince1970 ?? 0.0))
+                AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: parseLogTime(time)?.timeIntervalSince1970 ?? 0.0))
             }/* else {
                 if let index = allDevices.firstIndex(of: name) { allDevices.remove(at: index) }
                 AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date(timeIntervalSince1970: 0).timeIntervalSince1970))

@@ -8,6 +8,10 @@
 import SwiftUI
 import Sparkle
 
+/// Local change: this modified build ships without an update feed, so it can never install an upstream release over
+/// itself. The updater is only started, and its controls only shown, when Info.plist provides its own SUFeedURL.
+let updatesConfigured = Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil
+
 // This view model class publishes when new updates can be checked by the user
 final class CheckForUpdatesViewModel: ObservableObject {
     @Published var canCheckForUpdates = false

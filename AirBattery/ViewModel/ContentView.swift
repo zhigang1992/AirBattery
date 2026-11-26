@@ -368,6 +368,21 @@ struct popover: View {
                     .onHover{ hovering in overInfoButton = hovering }
                     Button(action: {
                         dockWindow.orderOut(nil)
+                        menuPopover.performClose(nil)
+                        MainWindowController.shared.show()
+                    }, label: {
+                        Image(systemName: "chart.xyaxis.line")
+                            .font(.system(size: 13.6, weight: .light))
+                            .frame(width: 14, height: 14, alignment: .center)
+                            .foregroundColor(.secondary)
+                            .opacity(0.7)
+                    })
+                    .focusable(false)
+                    .buttonStyle(PlainButtonStyle())
+                    .help("Open battery history")
+                    .accessibilityLabel("Open battery history")
+                    Button(action: {
+                        dockWindow.orderOut(nil)
                         statusBarItem.menu?.cancelTracking()
                         openSettingPanel()
                     }, label: {

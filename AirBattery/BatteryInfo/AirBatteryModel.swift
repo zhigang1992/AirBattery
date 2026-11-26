@@ -57,20 +57,54 @@ class AirBatteryModel {
     static var lock = false
     static var Devices: [Device] = []
     static let machineType = ud.string(forKey: "machineType") ?? "Mac"
-    static let key = "com.lihaoyun6.AirBattery.widget"
+    // Widget bundle ID ("<app id>.widget", upstream: com.lihaoyun6.AirBattery.widget). The widget reads data.json,
+    // singleDeviceName and Nearcast files from its own container; the app and abt write into that container.
+    static let key = BatteryHistory.widgetBundleID(forAppID: BatteryHistory.appID)
     
-    static func updateDevice(_ device: Device) {
+    // Local change: the original `lock` Bool was an unsynchronised flag that silently dropped
+    // concurrent updates (collectors run on several threads). Use a real lock instead.
+    static let deviceLock = NSLock()
+
+    /// `record: false` is for updates that carry no new measurement (UI edits, metadata refreshes);
+    /// everything else is appended to the SQLite history (see BatteryHistory.swift).
+    static func updateDevice(_ device: Device, record: Bool = true, source: String? = nil, chargingKnown: Bool = true) {
         //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
         //if blockedItems.contains(device.deviceName) { return }
-        if lock { return }
-        lock = true
+        deviceLock.lock()
         //self.Devices.removeAll(where: {blockedItems.contains($0.deviceName)})
         if let index = self.Devices.firstIndex(where: { $0.deviceName == device.deviceName }) {
             self.Devices[index] = device
         } else {
             self.Devices.append(device)
         }
-        lock = false
+        deviceLock.unlock()
+        if record { recordHistory(device, source: source, chargingKnown: chargingKnown) }
+    }
+
+    /// Map a model update to a history sample. Returns without storing when the update is not a fresh measurement.
+    /// `source` overrides the inferred collector label; `chargingKnown: false` stores charging as unknown when the
+    /// collector has no charging information and just passes a placeholder 0.
+    static func recordHistory(_ d: Device, source explicitSource: String? = nil, chargingKnown: Bool = true, now: Double = Date().timeIntervalSince1970) {
+        guard d.hasBattery, d.batteryLevel >= 0, d.batteryLevel <= 100, let store = BatteryHistory.shared else { return }
+        let fromLog = d.realUpdate > 0
+        // Live collectors stamp lastUpdate when they measured. A value older than 5 min is a cached re-submit, not a fresh sample.
+        if !fromLog && now - d.lastUpdate > 300 { return }
+        var id = d.deviceID.isEmpty ? d.deviceName : d.deviceID
+        // Bluetooth addresses arrive as "aa-bb-.." (IOBluetooth) or "AA:BB:.." (system_profiler, log): one canonical form per device.
+        if id.range(of: "^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$", options: .regularExpression) != nil { id = id.uppercased().replacingOccurrences(of: "-", with: ":") }
+        let source: String
+        if let s = explicitSource, !fromLog { source = s }
+        else if fromLog { source = "bluetooth-log" }
+        else if d.deviceType == "Watch" { source = "idevice-watch (via paired iPhone)" }
+        else if d.deviceID.hasPrefix("Pencil_") { source = "idevice-syslog" }
+        else if d.deviceID == "@MacInternalBattery" { source = "iokit-internal" }
+        else if ["iPhone", "iPad", "iPod"].contains(d.deviceType) { source = "idevice" }
+        else if d.deviceType.hasPrefix("ap_") { source = "apple-ble-advertisement" }
+        else { source = "app-collector" }
+        store.record(BatterySample(
+            deviceKey: "\(d.deviceType):\(id)", deviceID: id, name: d.deviceName, type: d.deviceType, model: d.deviceModel, parent: d.parentName,
+            level: d.batteryLevel, charging: (d.isCharging < 0 || (!chargingKnown && d.isCharging == 0)) ? nil : (d.isCharging == 0 ? 0 : 1), charged: d.isCharged, acPowered: d.acPowered, lowPower: d.lowPower,
+            observedAt: now, sourceTime: fromLog ? d.realUpdate : d.lastUpdate, source: source, freshness: fromLog ? "source-log" : "live"))
     }
     
     static func hideDevice(_ name: String) {

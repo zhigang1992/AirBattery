@@ -60,7 +60,7 @@ struct GeneralView: View {
             SGroupBox(label: "Startup") {
                 SToggle("Launch at Login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { newValue in
-                        SMLoginItemSetEnabled("com.lihaoyun6.AirBatteryHelper" as CFString, newValue)
+                        SMLoginItemSetEnabled(loginHelperBundleID as CFString, newValue)
                     }
                 Divider().opacity(0.5)
                 SPicker("Show AirBattery", selection: $showOn) {
@@ -102,9 +102,9 @@ struct GeneralView: View {
                     }
                 }.onAppear { cltInstalled = CommandLineTool.isInstalled() }
             }.padding(.top, -20)
-            SGroupBox(label: "Update") { UpdaterSettingsView(updater: updaterController.updater) }
+            if updatesConfigured { SGroupBox(label: "Update") { UpdaterSettingsView(updater: updaterController.updater) } }
             VStack(spacing: 8) {
-                CheckForUpdatesView(updater: updaterController.updater)
+                if updatesConfigured { CheckForUpdatesView(updater: updaterController.updater) }
                 if let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
                     Text("AirBattery v\(appVersion)")
                         .font(.subheadline)
@@ -536,7 +536,7 @@ struct DebugView: View {
                                 })
                                 Button(action: {
                                     let device = Device(deviceID: deviceID, deviceType: deviceType, deviceName: deviceName, batteryLevel: batteryLevel, isCharging: isCharging ? 1 : (fullCharged ? 5 : 0), lowPower: lowPower, parentName: parentName,lastUpdate: Date().timeIntervalSince1970)
-                                    AirBatteryModel.updateDevice(device)
+                                    AirBatteryModel.updateDevice(device, record: false)  // manually added entry, not a measurement
                                     isPresented = false
                                 }, label: {
                                     Text("Add").frame(width: 50)

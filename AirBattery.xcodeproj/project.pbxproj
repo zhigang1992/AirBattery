@@ -60,6 +60,11 @@
 		18EF7E632C141CB70065A9E1 /* BatteryWidget3.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18EF7E622C1414A50065A9E1 /* BatteryWidget3.swift */; };
 		18F615F32B763DD800873AA4 /* BLEBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F615F22B763DD800873AA4 /* BLEBattery.swift */; };
 		18F615F92B76439300873AA4 /* AirBatteryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F615F82B76439300873AA4 /* AirBatteryModel.swift */; };
+		7A0000012F0000000000A002 /* BatteryHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000012F0000000000A001 /* BatteryHistory.swift */; };
+		7A0000012F0000000000A003 /* BatteryHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000012F0000000000A001 /* BatteryHistory.swift */; };
+		7A0000012F0000000000A004 /* BatteryHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000012F0000000000A001 /* BatteryHistory.swift */; };
+		7A0000012F0000000000B002 /* HistoryChartData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000012F0000000000B001 /* HistoryChartData.swift */; };
+		7A0000012F0000000000B004 /* HistoryWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0000012F0000000000B003 /* HistoryWindow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -168,6 +173,9 @@
 		18EF7E622C1414A50065A9E1 /* BatteryWidget3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryWidget3.swift; sourceTree = "<group>"; };
 		18F615F22B763DD800873AA4 /* BLEBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEBattery.swift; sourceTree = "<group>"; };
 		18F615F82B76439300873AA4 /* AirBatteryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirBatteryModel.swift; sourceTree = "<group>"; };
+		7A0000012F0000000000A001 /* BatteryHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryHistory.swift; sourceTree = "<group>"; };
+		7A0000012F0000000000B001 /* HistoryChartData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryChartData.swift; sourceTree = "<group>"; };
+		7A0000012F0000000000B003 /* HistoryWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryWindow.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -331,6 +339,8 @@
 				185E382C2C2733B9005578EC /* BTDBattery.swift */,
 				18F615F22B763DD800873AA4 /* BLEBattery.swift */,
 				18F615F82B76439300873AA4 /* AirBatteryModel.swift */,
+				7A0000012F0000000000A001 /* BatteryHistory.swift */,
+				7A0000012F0000000000B001 /* HistoryChartData.swift */,
 			);
 			path = BatteryInfo;
 			sourceTree = "<group>";
@@ -342,6 +352,7 @@
 				18347DCD2B88417500A78DF6 /* BatteryView.swift */,
 				1819E94B2CC2A8C2007B95E9 /* BatteryAlertView.swift */,
 				1841D4802AAA28880022A1BE /* SettingsView.swift */,
+				7A0000012F0000000000B003 /* HistoryWindow.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -538,6 +549,9 @@
 				18F615F32B763DD800873AA4 /* BLEBattery.swift in Sources */,
 				1895851B2B724DCD00108E5C /* IDeviceBattery.swift in Sources */,
 				18F615F92B76439300873AA4 /* AirBatteryModel.swift in Sources */,
+				7A0000012F0000000000A002 /* BatteryHistory.swift in Sources */,
+				7A0000012F0000000000B002 /* HistoryChartData.swift in Sources */,
+				7A0000012F0000000000B004 /* HistoryWindow.swift in Sources */,
 				184ADF002DDB6C9F004791F0 /* AirBatteryApp.swift in Sources */,
 				184ADF012DDB6C9F004791F0 /* AppleScript.swift in Sources */,
 				184ADF022DDB6C9F004791F0 /* BTTool.swift in Sources */,
@@ -561,6 +575,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				184ADEE52DDB49C2004791F0 /* AirBatteryModel.swift in Sources */,
+				7A0000012F0000000000A003 /* BatteryHistory.swift in Sources */,
 				184ADF0D2DDB6C9F004791F0 /* Supports.swift in Sources */,
 				184ADEE62DDB49C7004791F0 /* InternalBattery.swift in Sources */,
 			);
@@ -571,6 +586,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				18892AA22B82F0880017377E /* AirBatteryModel.swift in Sources */,
+				7A0000012F0000000000A004 /* BatteryHistory.swift in Sources */,
 				184ADF0C2DDB6C9F004791F0 /* Supports.swift in Sources */,
 				18EF7E632C141CB70065A9E1 /* BatteryWidget3.swift in Sources */,
 				18892AA32B82F09C0017377E /* InternalBattery.swift in Sources */,

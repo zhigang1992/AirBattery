@@ -250,7 +250,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                         device.deviceType = getType(deviceName)
                     }
                     device.lastUpdate = Date().timeIntervalSince1970
-                    AirBatteryModel.updateDevice(device)
+                    AirBatteryModel.updateDevice(device, record: false)  // model-number refresh, not a new battery measurement
                 }
             }
         }
