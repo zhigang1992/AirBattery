@@ -1,3 +1,72 @@
+# AirBattery (personal modified fork)
+
+This is [zhigang1992](https://github.com/zhigang1992)'s modified build of
+[AirBattery](https://github.com/lihaoyun6/AirBattery) by **lihaoyun6**. It is **not an official upstream release** and is
+not endorsed by the upstream author. Licensed, like upstream, under the [GNU AGPL v3](./LICENSE), with no warranty.
+
+**[Download the latest release](https://github.com/zhigang1992/AirBattery/releases/latest)** —
+`AirBattery-1.6.3-local.2-macOS-notarized.zip` (version 1.6.3, build 163.2)
+
+## Requirements and installation
+- macOS 13 or later; universal (Apple silicon and Intel). Developed and tested only on one Apple silicon Mac running a
+  newer macOS: **macOS 13 and Intel have not been tested at runtime.**
+- Unzip, then drag `AirBattery.app` to Applications. It has the same name as upstream's app and **replaces** an upstream
+  copy there. Quit any other AirBattery first.
+- Signed with Developer ID and notarized by Apple for direct download. This is not a Mac App Store build.
+- No automatic updates. The upstream Homebrew tap installs upstream's app, not this one.
+
+## What this fork adds
+- A main window with a device sidebar, battery history chart (1h / 24h / 7d / 30d) and readings table.
+- Local battery history in SQLite.
+- A history-backed command-line tool.
+- Headset battery levels (tested with one Sony model), using an unsupported private macOS API and the Bluetooth system
+  log. It may stop working after a macOS update.
+- Bluetooth log reader, concurrent update and widget data fixes; Xcode 27 build support.
+- Device helpers built from pinned source; upstream's prebuilt `comptest` is replaced by `watchbattery`.
+
+Details: [release notes](./release/RELEASE_NOTES.md), [modifications](./release/MODIFICATIONS.md),
+[`watchbattery` provenance](./release/WATCHBATTERY_PROVENANCE.md).
+
+## Battery history
+The app records readings while it runs, to
+`~/Library/Application Support/AirBattery/<bundle id>/history.sqlite` (bundle id of the released app:
+`app.zhigang1992.AirBattery`). The history stays on your Mac, is never pruned, and nothing is estimated for periods when
+the app was not running. Open the window from the chart button in the menu-bar panel or from the Window menu; it also
+opens at launch.
+
+## Command-line tool
+The tool is bundled at `AirBattery.app/Contents/Resources/abt`. Installing it from Settings links it as
+`/usr/local/bin/airbattery` and asks for an administrator password. It reads the database and does not modify it.
+
+```bash
+ABT=/Applications/AirBattery.app/Contents/Resources/abt
+"$ABT"                                             # latest reading per device
+"$ABT" --db-info                                   # database path, row counts, time range
+"$ABT" --history                                   # last 100 samples, oldest first
+"$ABT" --history --device Watch --since 24h --json
+"$ABT" --history --since "2026-11-23 08:00" --until "2026-11-23 20:00" --limit 5000 --csv
+"$ABT" --help
+```
+
+## Building from source
+Built with Xcode 27. An unsigned compile check:
+
+```bash
+xcodebuild -project AirBattery.xcodeproj -scheme AirBattery -configuration Release \
+  MACOSX_DEPLOYMENT_TARGET=13.0 CODE_SIGNING_ALLOWED=NO build
+```
+
+History tests (temporary databases only): `tests/run-history-tests.sh`. Rebuilding the device helpers and making a
+signed, notarized release with your own identity: [release/BUILDING.md](./release/BUILDING.md).
+
+## Source for released binaries
+The tag [`v1.6.3-local.2`](https://github.com/zhigang1992/AirBattery/tree/v1.6.3-local.2) is the exact source of that
+build. Each release also attaches the app source and third-party source archives. See
+[release/PUBLICATION.md](./release/PUBLICATION.md) for how to check the correspondence.
+
+---
+
+*The rest of this page is upstream's README, adjusted where this fork differs.*
 # 
 <p align="center">
 <img src="./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="200" height="200" />
@@ -16,14 +85,10 @@
 
 ## Installation and Usage
 ### System Requirements:
-- macOS 11.0 and Later  
+- macOS 13 and later (this fork)  
 
 ### Installation:
-Download the latest installation file [here](../../releases/latest) or install via Homebrew:  
-
-```bash
-brew install lihaoyun6/tap/airbattery
-```
+See [Requirements and installation](#requirements-and-installation) above.
 
 ### Usage: 
 - After AirBattery is started, it will be displayed on both the Dock and the status bar by default, or only one of them (can be configured)  
@@ -50,7 +115,7 @@ brew install lihaoyun6/tap/airbattery
 **5. Why does AirBattery need Bluetooth permission?**
 > AirBattery needs Bluetooth to capture packets from peripheral devices in order to parse their battery information.  
 
-## Donate
+## Donate (to the upstream author)
 <img src="./img/donate.png" width="350"/>
 
 ## Thanks

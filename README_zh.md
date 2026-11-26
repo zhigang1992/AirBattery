@@ -1,3 +1,5 @@
+> **注意:** 本仓库是 [zhigang1992](https://github.com/zhigang1992) 的个人修改版, 并非 [lihaoyun6/AirBattery](https://github.com/lihaoyun6/AirBattery) 的官方版本. 本修改版需要 macOS 13 或更高版本, 请从[本仓库的 Releases](https://github.com/zhigang1992/AirBattery/releases/latest) 下载; Homebrew 安装的是上游版本. 完整说明见 [English README](./README.md). 以下为上游原有说明.
+
 # 
 <p align="center">
 <img src="./AirBattery/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="200" height="200" />

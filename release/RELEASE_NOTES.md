@@ -1,7 +1,7 @@
 # AirBattery 1.6.3-local.2 (build 163.2)
 
 A modified build of [AirBattery](https://github.com/lihaoyun6/AirBattery) by lihaoyun6. **Not an official upstream
-release.** AGPL-3.0, no warranty. Source is in the `Source` folder of the disk image.
+release.** AGPL-3.0, no warranty. Source is in the `Source` folder of this download.
 
 ## New in this build
 - Main window with a device sidebar, battery history chart (1h / 24h / 7d / 30d) and readings table.
